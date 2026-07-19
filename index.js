@@ -39,7 +39,7 @@ function fetchWord(word) {
         });
 }
 
-// Parses and displays definitions and synonyms
+// Parses and displays definitions, synonyms, and handles audio paths
 function displayData(wordData) {
     // 1. Core word header details
     let htmlContent = "<h2>" + wordData.word + "</h2>";
@@ -47,6 +47,21 @@ function displayData(wordData) {
     // Add pronunciation phonetic text if it exists
     if (wordData.phonetic) {
         htmlContent += "<p style='color: #4f46e5;'>Phonetic text: " + wordData.phonetic + "</p>";
+    }
+
+    // Loop to find a working audio file path string inside phonetic tracking details
+    let audioUrl = "";
+    for (let k = 0; k < wordData.phonetics.length; k++) {
+        if (wordData.phonetics[k].audio && wordData.phonetics[k].audio !== "") {
+            audioUrl = wordData.phonetics[k].audio;
+            break; // Found one! Stop searching the loop.
+        }
+    }
+
+    // If an audio link was found, render an audio playback button element target
+    if (audioUrl !== "") {
+        htmlContent += "<audio id='pronunciation-audio' src='" + audioUrl + "'></audio>";
+        htmlContent += "<button onclick='document.getElementById(\"pronunciation-audio\").play()' style='margin-bottom: 15px;'>🔊 Play Audio</button>";
     }
 
     // 2. Loop over meanings array using a classic for-loop
