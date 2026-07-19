@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly Dictionary SPA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: sans-serif;">
+        <header>
+            <h1>Wordly</h1>
+            <p>Your interactive language learning companion</p>
+        </header>
+
+        <!-- Search Bar Form -->
+        <section>
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Search for a word..." required>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <!-- Results Placeholder Target -->
+        <section id="result-container">
+            <p id="placeholder-text">Type a word above to begin your lookup.</p>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
